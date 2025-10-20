@@ -2,9 +2,10 @@
 import React from 'react';
 import { CiBookmark } from 'react-icons/ci';
 import { FaShareAlt } from 'react-icons/fa';
+import { Link } from 'react-router';
 
 const Newscard = ({ news }) => {
-  const { title, author, thumbnail_url, details, rating, total_view } = news;
+  const {id, title, author, thumbnail_url, details, rating, total_view } = news;
   const formatedDate = new Date(author.published_date).toLocaleDateString();
   return (
     <div className="card shadow-xl border rounded-2xl overflow-hidden">
@@ -28,7 +29,7 @@ const Newscard = ({ news }) => {
       </figure>
       <div className="px-4 pb-3 text-sm opacity-80">
         {details.slice(0, 200)}...
-        <span className="text-blue-500 cursor-pointer"> Read More</span>
+        <Link to={`/news-details/${id}`} className="text-blue-500 cursor-pointer"> Read More</Link>
       </div>
       <div className="flex justify-between items-center px-4 pb-4 text-sm opacity-80">
         <div className="flex items-center gap-2">

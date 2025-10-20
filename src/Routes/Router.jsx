@@ -2,6 +2,13 @@ import { createBrowserRouter } from "react-router";
 import HomeLayout from "../Layouts/HomeLayout";
 import Home from "../pages/Home";
 import CategoryNews from "../pages/CategoryNews";
+import AuthLayout from "../Layouts/AuthLayout";
+import Login from "../pages/Login";
+import Register from "../pages/Register";
+import PrivateRoutes from "../Provider/PrivateRoutes";
+import NewsDetails from "../pages/NewsDetails";
+import Loading from "../pages/Loading";
+
 
 const router = createBrowserRouter([
     {
@@ -12,17 +19,30 @@ const router = createBrowserRouter([
             
             {path: "/category/:id",
             loader: ()=>fetch("/news.json"),
-             Component: CategoryNews },
+             Component: CategoryNews, 
+             hydrateFallbackElement: Loading,
+            
+            },
+        
 
         ]
     },
     {
         path: "auth",
-        element: <h2>Auth Layout</h2>,
+        Component: AuthLayout,
+        children:[
+            {path: "/auth/login", Component: Login },
+            {path: "/auth/register", Component: Register}
+        ]
     },
     {
-        path: "News",
-        element: <h2>News Layout</h2>,
+        path: "/news-details/:id",
+        loader: ()=>fetch("/news.json"),
+
+        element: <PrivateRoutes>
+            <NewsDetails></NewsDetails>
+        </PrivateRoutes>,
+         hydrateFallbackElement: Loading,
     },
     {
         path: "/*",
